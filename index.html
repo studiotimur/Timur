@@ -4,31 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Timur | Web & Design</title>
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0f2027;
-  --card: rgba(255,255,255,0.1);
+  --bg: #0b0c1c;
+  --card: rgba(255,255,255,0.08);
   --text: white;
   --accent: #00c6ff;
 }
-
 .light {
   --bg: #f5f5f5;
   --card: white;
   --text: black;
 }
-
 body {
   margin: 0;
-  font-family: Arial;
+  font-family: 'Inter', Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  transition: 0.3s;
+  overflow-x: hidden;
   cursor: none;
+  transition: 0.3s;
 }
 
-/* кастом курсор */
+/* ===== Курсор ===== */
 .cursor {
   width: 15px;
   height: 15px;
@@ -37,55 +36,112 @@ body {
   position: fixed;
   pointer-events: none;
   transform: translate(-50%, -50%);
+  z-index: 1000;
 }
 
+/* ===== Фон ===== */
+#stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, #0b0c1c 0%, #02030a 100%);
+  overflow: hidden;
+  z-index: -3;
+}
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 5s infinite;
+}
+@keyframes twinkle {
+  0%,100% {opacity:0.2;}
+  50% {opacity:1;}
+}
+.comet {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(45deg, white, transparent);
+  opacity: 0.6;
+  transform: rotate(45deg);
+  animation: cometMove linear infinite;
+}
+@keyframes cometMove {
+  0% {transform: translateY(-100px) translateX(0);}
+  100% {transform: translateY(100vh) translateX(100vw);}
+}
+
+/* ===== Заголовки ===== */
+h1,h2 {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== Блоки ===== */
 header, .section {
   text-align: center;
   padding: 50px 20px;
 }
-
 .avatar {
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: url('https://via.placeholder.com/120') center/cover;
+  background: url('https://images.unsplash.com/photo-1603415526960-f6e032945e17?crop=entropy&cs=tinysrgb&fit=crop&h=120&w=120') center/cover;
   margin: 20px auto;
   animation: float 3s infinite;
 }
-
-.cards {
+.cards, .features {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 20px;
 }
-
-.card {
+.card, .feature-card {
   background: var(--card);
   padding: 20px;
   border-radius: 15px;
   width: 250px;
   transition: 0.3s;
+  text-align: left;
 }
-
-.card:hover {
+.card:hover, .feature-card:hover {
   transform: translateY(-10px);
+  box-shadow: 0 0 20px var(--accent);
 }
-
+.card img, .feature-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.8s;
+}
+.card img.show, .feature-card img.show {
+  opacity: 1;
+  transform: translateY(0);
+}
 .price {
   color: var(--accent);
   font-size: 1.6em;
+  font-weight: bold;
 }
-
 .contacts a {
   display: inline-block;
-  padding: 12px 20px;
+  padding: 12px 25px;
   background: var(--accent);
   color: white;
-  border-radius: 20px;
+  border-radius: 25px;
   text-decoration: none;
+  margin: 5px;
+  transition: 0.3s;
 }
-
+.contacts a:hover {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  transform: scale(1.1);
+}
 .review {
   background: var(--card);
   margin: 10px auto;
@@ -93,26 +149,28 @@ header, .section {
   border-radius: 10px;
   max-width: 400px;
 }
-
 .hidden {
   opacity: 0;
   transform: translateY(30px);
   transition: 0.8s;
 }
-
 .show {
   opacity: 1;
   transform: translateY(0);
 }
-
 button {
-  padding: 10px 20px;
+  padding: 10px 25px;
   border: none;
-  border-radius: 20px;
+  border-radius: 25px;
   background: var(--accent);
   color: white;
+  cursor: pointer;
+  transition: 0.3s;
 }
-
+button:hover {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  transform: scale(1.05);
+}
 input, textarea {
   width: 80%;
   margin: 10px;
@@ -120,45 +178,83 @@ input, textarea {
   border-radius: 8px;
   border: none;
 }
-
 .theme-btn {
   position: fixed;
   top: 20px;
   right: 20px;
 }
-
-@keyframes float {
-  50% { transform: translateY(-10px); }
+@keyframes float {50% { transform: translateY(-10px); }}
+@media (max-width: 768px) {
+  .cards, .features { flex-direction: column; align-items: center; }
+  input, textarea { width: 90%; }
+  header, .section { padding: 30px 15px; }
 }
 </style>
 </head>
-<meta name="description" content="Создание сайтов и аватарок. Быстро и недорого.">
-<meta name="keywords" content="создание сайтов, аватарки, дизайн">
-<meta name="author" content="Timur">
 
 <body>
-
+<div id="stars"></div>
 <div class="cursor" id="cursor"></div>
-
 <button class="theme-btn" onclick="toggleTheme()">🌗</button>
 
 <header class="hidden">
   <h1>Timur 👨‍💻</h1>
-  <p>Web Developer</p>
+  <p>Web Developer & Designer</p>
   <div class="avatar"></div>
 </header>
 
 <section class="section hidden">
-  <h2>💰 Услуги</h2>
+  <h2>💰 Наши услуги</h2>
   <div class="cards">
     <div class="card">
+      <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?crop=entropy&cs=tinysrgb&fit=crop&h=150&w=250" alt="Веб-сайты" class="hidden">
       <h3>Веб-сайты</h3>
       <div class="price">от 15$</div>
+      <p>Создадим красивый и понятный сайт, который привлечёт клиентов и увеличит продажи.</p>
     </div>
     <div class="card">
-      <h3>Аватарки</h3>
-      <div class="price">от 1$</div>
-    </div>
+  <img src="https://i.postimg.cc/ydzdhkHy/ulybka-na-chernom-fone-2.webp" alt="Аватарки" class="hidden">
+  <h3>Аватарки</h3>
+  <div class="price">от 1$</div>
+  <p>Создам стильную аватарку, которая выделит тебя и сделает профиль заметным.</p>
+</div>
+  </div>
+</section>
+
+<section class="section hidden">
+  <h2>🏆 Почему выбирают нас</h2>
+  <div class ="features">
+  <div class="feature-card">
+  <img src="https://i.postimg.cc/bwCV2t1C/standardization-concept-guarantee-standards-iso-certification-satisfaction-service-experience-show-s.jpg" alt="Качество" class="hidden">
+  
+  <h3>Делаю качественно</h3>
+  
+  <ul>
+  <li>Современный и понятный дизайн</li>
+  <li>Выделение среди конкурентов</li>
+  <li>Привлечение новых клиентов</li>
+</ul>
+</div>
+    <div class="feature-card">
+  <img src="https://i.postimg.cc/BZP8W9h8/online-web-design-53876-95309.jpg" alt="Дизайн" class="hidden">
+  
+  <h3>Современный дизайн</h3>
+  
+  <p>
+    Делаю стильный и современный дизайн, который вызывает доверие и выглядит дорого.
+    Ваш сайт будет не просто красивым — он будет продавать.
+  </p>
+</div>
+    <div class="feature-card">
+  <img src="https://i.postimg.cc/CLYwcW9T/13513202062022-3f0f5aa46ca9e22dc840cc66a505d38e4b9c3a88.gif" alt="Анимации" class="hidden">
+  
+  <h3>Анимации и эффекты</h3>
+  
+  <p>
+    Добавляю плавные анимации и эффекты, которые делают сайт живым,
+    современным и приятным для пользователей.
+  </p>
+</div>
   </div>
 </section>
 
@@ -172,61 +268,80 @@ input, textarea {
 <section class="section hidden">
   <h2>⭐ Отзывы</h2>
   <div id="reviews"></div>
-
   <input id="name" placeholder="Имя">
   <textarea id="text" placeholder="Отзыв"></textarea><br>
   <button onclick="addReview()">Добавить</button>
 </section>
 
 <script>
-// ===== отзывы с сохранением =====
-let reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+// ===== Звёзды =====
+const starsContainer=document.getElementById('stars');
+for(let i=0;i<200;i++){
+  let star=document.createElement('div');
+  star.className='star';
+  star.style.top=Math.random()*100+'%';
+  star.style.left=Math.random()*100+'%';
+  let size=Math.random()*2+1;
+  star.style.width=size+'px';
+  star.style.height=size+'px';
+  star.style.animationDuration=2+Math.random()*3+'s';
+  starsContainer.appendChild(star);
+}
 
-function renderReviews() {
-  const container = document.getElementById('reviews');
-  container.innerHTML = '';
-  reviews.forEach(r => {
-    const div = document.createElement('div');
-    div.className = 'review';
-    div.innerHTML = "<b>"+r.name+"</b><p>"+r.text+"</p>";
+// ===== Кометы =====
+for(let i=0;i<10;i++){
+  let comet=document.createElement('div');
+  comet.className='comet';
+  comet.style.top=-100-Math.random()*500+'px';
+  comet.style.left=Math.random()*100+'vw';
+  comet.style.animationDuration=3+Math.random()*5+'s';
+  starsContainer.appendChild(comet);
+}
+
+// ===== Отзывы =====
+let reviews=JSON.parse(localStorage.getItem('reviews'))||[];
+function renderReviews(){
+  const container=document.getElementById('reviews');
+  container.innerHTML='';
+  reviews.forEach(r=>{
+    const div=document.createElement('div');
+    div.className='review';
+    div.innerHTML="<b>"+r.name+"</b><p>"+r.text+"</p>";
     container.appendChild(div);
   });
 }
-
-function addReview() {
-  let name = document.getElementById('name').value;
-  let text = document.getElementById('text').value;
-
-  if(name && text){
-    reviews.push({name, text});
-    localStorage.setItem('reviews', JSON.stringify(reviews));
+function addReview(){
+  let name=document.getElementById('name').value;
+  let text=document.getElementById('text').value;
+  if(name&&text){
+    reviews.push({name,text});
+    localStorage.setItem('reviews',JSON.stringify(reviews));
     renderReviews();
   }
 }
-
 renderReviews();
 
-// ===== тема =====
-function toggleTheme(){
-  document.body.classList.toggle('light');
-}
+// ===== Тема =====
+function toggleTheme(){ document.body.classList.toggle('light'); }
 
-// ===== анимации =====
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting) e.target.classList.add('show');
+// ===== Анимации скролла =====
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('show');
+      let imgs=e.target.querySelectorAll('img');
+      imgs.forEach(img=>img.classList.add('show'));
+    }
   });
 });
-document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+document.querySelectorAll('.hidden').forEach(el=>observer.observe(el));
 
-// ===== курсор =====
-const cursor = document.getElementById('cursor');
-
-document.addEventListener('mousemove', e => {
-  cursor.style.left = e.clientX + 'px';
-  cursor.style.top = e.clientY + 'px';
+// ===== Курсор =====
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{
+  cursor.style.left=e.clientX+'px';
+  cursor.style.top=e.clientY+'px';
 });
 </script>
-
 </body>
 </html>
