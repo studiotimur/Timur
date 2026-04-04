@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timur | Web & Design</title>
+
+<style>
+:root {
+  --bg: #0f2027;
+  --card: rgba(255,255,255,0.1);
+  --text: white;
+  --accent: #00c6ff;
+}
+
+.light {
+  --bg: #f5f5f5;
+  --card: white;
+  --text: black;
+}
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+  cursor: none;
+}
+
+/* кастом курсор */
+.cursor {
+  width: 15px;
+  height: 15px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+header, .section {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: url('https://via.placeholder.com/120') center/cover;
+  margin: 20px auto;
+  animation: float 3s infinite;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 15px;
+  width: 250px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.price {
+  color: var(--accent);
+  font-size: 1.6em;
+}
+
+.contacts a {
+  display: inline-block;
+  padding: 12px 20px;
+  background: var(--accent);
+  color: white;
+  border-radius: 20px;
+  text-decoration: none;
+}
+
+.review {
+  background: var(--card);
+  margin: 10px auto;
+  padding: 15px;
+  border-radius: 10px;
+  max-width: 400px;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.8s;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: var(--accent);
+  color: white;
+}
+
+input, textarea {
+  width: 80%;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+.theme-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+</style>
+</head>
+<meta name="description" content="Создание сайтов и аватарок. Быстро и недорого.">
+<meta name="keywords" content="создание сайтов, аватарки, дизайн">
+<meta name="author" content="Timur">
+
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<button class="theme-btn" onclick="toggleTheme()">🌗</button>
+
+<header class="hidden">
+  <h1>Timur 👨‍💻</h1>
+  <p>Web Developer</p>
+  <div class="avatar"></div>
+</header>
+
+<section class="section hidden">
+  <h2>💰 Услуги</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Веб-сайты</h3>
+      <div class="price">от 15$</div>
+    </div>
+    <div class="card">
+      <h3>Аватарки</h3>
+      <div class="price">от 1$</div>
+    </div>
+  </div>
+</section>
+
+<section class="section hidden">
+  <h2>📞 Связь</h2>
+  <div class="contacts">
+    <a href="https://t.me/Timur25112011" target="_blank">Telegram</a>
+  </div>
+</section>
+
+<section class="section hidden">
+  <h2>⭐ Отзывы</h2>
+  <div id="reviews"></div>
+
+  <input id="name" placeholder="Имя">
+  <textarea id="text" placeholder="Отзыв"></textarea><br>
+  <button onclick="addReview()">Добавить</button>
+</section>
+
+<script>
+// ===== отзывы с сохранением =====
+let reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+
+function renderReviews() {
+  const container = document.getElementById('reviews');
+  container.innerHTML = '';
+  reviews.forEach(r => {
+    const div = document.createElement('div');
+    div.className = 'review';
+    div.innerHTML = "<b>"+r.name+"</b><p>"+r.text+"</p>";
+    container.appendChild(div);
+  });
+}
+
+function addReview() {
+  let name = document.getElementById('name').value;
+  let text = document.getElementById('text').value;
+
+  if(name && text){
+    reviews.push({name, text});
+    localStorage.setItem('reviews', JSON.stringify(reviews));
+    renderReviews();
+  }
+}
+
+renderReviews();
+
+// ===== тема =====
+function toggleTheme(){
+  document.body.classList.toggle('light');
+}
+
+// ===== анимации =====
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('show');
+  });
+});
+document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+
+// ===== курсор =====
+const cursor = document.getElementById('cursor');
+
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+</script>
+
+</body>
+</html>
