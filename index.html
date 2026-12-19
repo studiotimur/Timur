@@ -1,347 +1,158 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Timur | Web & Design</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #0b0c1c;
-  --card: rgba(255,255,255,0.08);
-  --text: white;
-  --accent: #00c6ff;
-}
-.light {
-  --bg: #f5f5f5;
-  --card: white;
-  --text: black;
-}
-body {
-  margin: 0;
-  font-family: 'Inter', Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  overflow-x: hidden;
-  cursor: none;
-  transition: 0.3s;
-}
-
-/* ===== Курсор ===== */
-.cursor {
-  width: 15px;
-  height: 15px;
-  background: var(--accent);
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  z-index: 1000;
-}
-
-/* ===== Фон ===== */
-#stars {
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(ellipse at center, #0b0c1c 0%, #02030a 100%);
-  overflow: hidden;
-  z-index: -3;
-}
-.star {
-  position: absolute;
-  background: white;
-  border-radius: 50%;
-  opacity: 0.8;
-  animation: twinkle 5s infinite;
-}
-@keyframes twinkle {
-  0%,100% {opacity:0.2;}
-  50% {opacity:1;}
-}
-.comet {
-  position: absolute;
-  width: 2px;
-  height: 80px;
-  background: linear-gradient(45deg, white, transparent);
-  opacity: 0.6;
-  transform: rotate(45deg);
-  animation: cometMove linear infinite;
-}
-@keyframes cometMove {
-  0% {transform: translateY(-100px) translateX(0);}
-  100% {transform: translateY(100vh) translateX(100vw);}
-}
-
-/* ===== Заголовки ===== */
-h1,h2 {
-  background: linear-gradient(90deg, #00c6ff, #0072ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ===== Блоки ===== */
-header, .section {
-  text-align: center;
-  padding: 50px 20px;
-}
-.avatar {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: url('https://images.unsplash.com/photo-1603415526960-f6e032945e17?crop=entropy&cs=tinysrgb&fit=crop&h=120&w=120') center/cover;
-  margin: 20px auto;
-  animation: float 3s infinite;
-}
-.cards, .features {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-}
-.card, .feature-card {
-  background: var(--card);
-  padding: 20px;
-  border-radius: 15px;
-  width: 250px;
-  transition: 0.3s;
-  text-align: left;
-}
-.card:hover, .feature-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 0 20px var(--accent);
-}
-.card img, .feature-card img {
-  width: 100%;
-  border-radius: 10px;
-  margin-bottom: 10px;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: 0.8s;
-}
-.card img.show, .feature-card img.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-.price {
-  color: var(--accent);
-  font-size: 1.6em;
-  font-weight: bold;
-}
-.contacts a {
-  display: inline-block;
-  padding: 12px 25px;
-  background: var(--accent);
-  color: white;
-  border-radius: 25px;
-  text-decoration: none;
-  margin: 5px;
-  transition: 0.3s;
-}
-.contacts a:hover {
-  background: linear-gradient(90deg, #00c6ff, #0072ff);
-  transform: scale(1.1);
-}
-.review {
-  background: var(--card);
-  margin: 10px auto;
-  padding: 15px;
-  border-radius: 10px;
-  max-width: 400px;
-}
-.hidden {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: 0.8s;
-}
-.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-button {
-  padding: 10px 25px;
-  border: none;
-  border-radius: 25px;
-  background: var(--accent);
-  color: white;
-  cursor: pointer;
-  transition: 0.3s;
-}
-button:hover {
-  background: linear-gradient(90deg, #00c6ff, #0072ff);
-  transform: scale(1.05);
-}
-input, textarea {
-  width: 80%;
-  margin: 10px;
-  padding: 10px;
-  border-radius: 8px;
-  border: none;
-}
-.theme-btn {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-}
-@keyframes float {50% { transform: translateY(-10px); }}
-@media (max-width: 768px) {
-  .cards, .features { flex-direction: column; align-items: center; }
-  input, textarea { width: 90%; }
-  header, .section { padding: 30px 15px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="TIMUR STUDIO — projekty graficzne, branding i materiały do druku. Portfolio Timur.">
+  <title>TIMUR STUDIO — Graphic Design Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#09090d;--surface:#111117;--surface2:#17171f;--text:#f4f3f8;--muted:#a1a0ad;--line:rgba(255,255,255,.09);--accent:#a78bfa;--accent2:#7c5ce7;--max:1160px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 4%,rgba(124,92,231,.16),transparent 35%),radial-gradient(ellipse at 5% 45%,rgba(83,65,150,.10),transparent 30%)}
+    a{color:inherit;text-decoration:none}
+    button,a{-webkit-tap-highlight-color:transparent}
+    .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font-family:Manrope,sans-serif;font-size:19px;font-weight:800;letter-spacing:.13em}
+    .brand span{color:var(--accent)}
+    .navlinks{display:flex;gap:30px;color:#c5c3ce;font-size:13px}
+    .navlinks a:hover,.textlink:hover{color:var(--accent)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:9px 12px;font:inherit}
+    .hero{min-height:640px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px;padding:80px 0 90px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#c9bafa;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:#9be2bd;box-shadow:0 0 14px #9be2bd}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-family:Manrope,sans-serif;font-size:clamp(48px,7vw,82px);line-height:1.02;letter-spacing:-.065em;margin:24px 0}
+    h1 em{font-style:normal;color:var(--accent)}
+    .lead{max-width:530px;color:var(--muted);font-size:17px;line-height:1.8}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:10px;font-weight:700;font-size:13px;transition:.2s}
+    .primary{background:var(--accent);color:#100d18}
+    .primary:hover{background:#c2afff;transform:translateY(-2px)}
+    .secondary{border:1px solid var(--line);background:rgba(255,255,255,.025)}
+    .secondary:hover{border-color:rgba(167,139,250,.55);transform:translateY(-2px)}
+    .visual{position:relative;min-height:420px;display:grid;place-items:center}
+    .orb{position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c9bafa 0,#8967df 25%,#3b286c 58%,#171221 75%);filter:blur(.2px);opacity:.85;box-shadow:0 0 100px rgba(124,92,231,.22)}
+    .poster{position:relative;width:min(330px,90%);aspect-ratio:4/5;border:1px solid rgba(255,255,255,.2);border-radius:18px;background:linear-gradient(145deg,#27213b,#111117 60%);padding:26px;box-shadow:0 35px 90px #0009;transform:rotate(5deg);overflow:hidden}
+    .poster:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #bca9ff55;border-radius:50%;right:-65px;bottom:-50px;box-shadow:0 0 0 25px #bca9ff0a,0 0 0 50px #bca9ff08}
+    .poster small{font-size:9px;letter-spacing:.22em;color:#c4b5fd}
+    .poster strong{display:block;font:800 clamp(43px,6vw,65px)/.95 Manrope,sans-serif;letter-spacing:-.08em;margin-top:95px}
+    .poster strong span{color:#b9a3ff}
+    .poster p{position:absolute;bottom:20px;left:26px;color:#aaa5b7;font-size:10px;letter-spacing:.12em}
+    section{padding:90px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}
+    .kicker{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+    h2{font:700 clamp(32px,4vw,47px)/1.12 Manrope,sans-serif;letter-spacing:-.045em;margin-bottom:0}
+    .section-note{max-width:360px;color:var(--muted);font-size:13px;margin:0}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .project{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px;transition:.25s}
+    .project:hover{transform:translateY(-5px);border-color:#a78bfa66}
+    .art{height:265px;border-radius:10px;display:grid;place-items:center;overflow:hidden;position:relative}
+    .art span{font:800 clamp(32px,5vw,58px)/1 Manrope,sans-serif;letter-spacing:-.07em}
+    .art small{position:absolute;left:19px;bottom:16px;font-size:9px;letter-spacing:.18em}
+    .art-logo{background:radial-gradient(circle at 70% 20%,#5a477f,#211a30 52%,#111117)}
+    .art-logo span{color:#e8ddff}
+    .art-print{background:linear-gradient(135deg,#d9c8a9,#907c67);color:#272018}
+    .art-print span{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}
+    .art-type{background:linear-gradient(145deg,#192c31,#0d171a);color:#bce5d8}
+    .art-type span{font-size:clamp(32px,5vw,54px)}
+    .art-poster{background:linear-gradient(145deg,#6e3b46,#21151e);color:#f5d6c5}
+    .art-poster span{font-family:Georgia,serif;font-weight:400}
+    .project-meta{display:flex;justify-content:space-between;align-items:center;padding:17px 5px 5px;gap:10px}
+    .project-meta h3{font-size:15px;margin:0 0 3px}
+    .project-meta p{font-size:11px;color:var(--muted);margin:0}
+    .tag{font-size:10px;color:#c9bafa;border:1px solid #a78bfa3d;padding:5px 9px;border-radius:30px;white-space:nowrap}
+    .notice{font-size:12px;color:#a8a4b2;margin-top:18px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .service{padding:25px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+    .num{font:700 12px Manrope,sans-serif;color:var(--accent);letter-spacing:.1em}
+    .service h3{font:700 18px Manrope,sans-serif;margin:26px 0 8px}
+    .service p{color:var(--muted);font-size:13px;margin:0}
+    .about{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px;align-items:start}
+    .about-mark{background:linear-gradient(145deg,#241b38,#111117);border:1px solid var(--line);border-radius:16px;min-height:240px;display:grid;place-items:center}
+    .about-mark span{font:800 90px Manrope,sans-serif;letter-spacing:-.1em;color:#c6b5ff}
+    .about-copy p{color:var(--muted);font-size:15px;max-width:650px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+    .chips span{font-size:11px;padding:7px 11px;border:1px solid var(--line);border-radius:30px;color:#d0cdd8}
+    .contact{background:linear-gradient(135deg,#171323,#101016);border:1px solid #a78bfa2a;border-radius:20px;padding:45px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .contact h2{max-width:550px}
+    .contact p{color:var(--muted);margin:15px 0 0}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:#777482;font-size:11px}
+    footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:68px}.menu{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#111117;padding:20px 24px;flex-direction:column;gap:17px;border-bottom:1px solid var(--line);z-index:5}.navlinks.open{display:flex}.hero{grid-template-columns:1fr;gap:10px;padding:75px 0 55px;min-height:auto}.visual{min-height:340px}.orb{width:245px;height:245px}.poster{width:265px}.section-head{display:block}.section-note{margin-top:15px}.projects{grid-template-columns:1fr}.art{height:235px}.services{grid-template-columns:1fr}.about{grid-template-columns:1fr;gap:25px}.about-mark{min-height:180px}.contact{padding:28px;display:block}.contact .btn{margin-top:22px}section{padding:65px 0}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
-
 <body>
-<div id="stars"></div>
-<div class="cursor" id="cursor"></div>
-<button class="theme-btn" onclick="toggleTheme()">🌗</button>
-
-<header class="hidden">
-  <h1>Timur 👨‍💻</h1>
-  <p>Web Developer & Designer</p>
-  <div class="avatar"></div>
-</header>
-
-<section class="section hidden">
-  <h2>💰 Наши услуги</h2>
-  <div class="cards">
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?crop=entropy&cs=tinysrgb&fit=crop&h=150&w=250" alt="Веб-сайты" class="hidden">
-      <h3>Веб-сайты</h3>
-      <div class="price">от 15$</div>
-      <p>Создадим красивый и понятный сайт, который привлечёт клиентов и увеличит продажи.</p>
+  <nav class="wrap nav" aria-label="Główna nawigacja">
+    <a class="brand" href="#home">TIMUR<span>.</span></a>
+    <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <div class="navlinks" id="navLinks">
+      <a href="#portfolio">Portfolio</a><a href="#services">Usługi</a><a href="#about">O mnie</a><a href="#contact">Kontakt</a>
     </div>
-    <div class="card">
-  <img src="https://i.postimg.cc/ydzdhkHy/ulybka-na-chernom-fone-2.webp" alt="Аватарки" class="hidden">
-  <h3>Аватарки</h3>
-  <div class="price">от 1$</div>
-  <p>Создам стильную аватарку, которая выделит тебя и сделает профиль заметным.</p>
-</div>
-  </div>
-</section>
+  </nav>
 
-<section class="section hidden">
-  <h2>🏆 Почему выбирают нас</h2>
-  <div class ="features">
-  <div class="feature-card">
-  <img src="https://i.postimg.cc/bwCV2t1C/standardization-concept-guarantee-standards-iso-certification-satisfaction-service-experience-show-s.jpg" alt="Качество" class="hidden">
-  
-  <h3>Делаю качественно</h3>
-  
-  <ul>
-  <li>Современный и понятный дизайн</li>
-  <li>Выделение среди конкурентов</li>
-  <li>Привлечение новых клиентов</li>
-</ul>
-</div>
-    <div class="feature-card">
-  <img src="https://i.postimg.cc/BZP8W9h8/online-web-design-53876-95309.jpg" alt="Дизайн" class="hidden">
-  
-  <h3>Современный дизайн</h3>
-  
-  <p>
-    Делаю стильный и современный дизайн, который вызывает доверие и выглядит дорого.
-    Ваш сайт будет не просто красивым — он будет продавать.
-  </p>
-</div>
-    <div class="feature-card">
-  <img src="https://i.postimg.cc/CLYwcW9T/13513202062022-3f0f5aa46ca9e22dc840cc66a505d38e4b9c3a88.gif" alt="Анимации" class="hidden">
-  
-  <h3>Анимации и эффекты</h3>
-  
-  <p>
-    Добавляю плавные анимации и эффекты, которые делают сайт живым,
-    современным и приятным для пользователей.
-  </p>
-</div>
-  </div>
-</section>
+  <main>
+    <header class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Graphic design portfolio</div>
+        <h1>Pomysły, które<br>nabierają <em>formy.</em></h1>
+        <p class="lead">Cześć! Jestem Timur. Tworzę projekty graficzne, identyfikację wizualną i materiały do druku. Łączę kreatywność z dbałością o detale.</p>
+        <div class="actions">
+          <a class="btn primary" href="#portfolio">Zobacz portfolio <span aria-hidden="true">↗</span></a>
+          <a class="btn secondary" href="#contact">Porozmawiajmy</a>
+        </div>
+      </div>
+      <div class="visual" aria-label="Autorska grafika TIMUR STUDIO">
+        <div class="orb"></div>
+        <div class="poster"><small>TIMUR STUDIO / VISUAL DESIGN</small><strong>MAKE<br>IT <span>MATTER.</span></strong><p>IDEA · DESIGN · DETAIL</p></div>
+      </div>
+    </header>
 
-<section class="section hidden">
-  <h2>📞 Связь</h2>
-  <div class="contacts">
-    <a href="https://t.me/Timur25112011" target="_blank">Telegram</a>
-  </div>
-</section>
+    <section class="wrap" id="portfolio">
+      <div class="section-head"><div><div class="kicker">01 / Portfolio</div><h2>Wybrane projekty</h2></div><p class="section-note">Każdy projekt to połączenie pomysłu, estetyki i przemyślanej kompozycji.</p></div>
+      <div class="projects">
+        <article class="project"><div class="art art-logo"><span>MONO<span style="color:#bca7ff">/</span></span><small>BRAND IDENTITY CONCEPT</small></div><div class="project-meta"><div><h3>Minimal Brand</h3><p>Logo · Identyfikacja wizualna</p></div><span class="tag">Branding</span></div></article>
+        <article class="project"><div class="art art-print"><span>good<br>morning.</span><small>PRINT DESIGN CONCEPT</small></div><div class="project-meta"><div><h3>Daily Coffee</h3><p>Układ typograficzny · Druk</p></div><span class="tag">Print</span></div></article>
+        <article class="project"><div class="art art-type"><span>FORM<br>FOLLOWS<br>IDEA.</span><small>TYPOGRAPHY STUDY</small></div><div class="project-meta"><div><h3>Type Experiment</h3><p>Typografia · Kompozycja</p></div><span class="tag">Typography</span></div></article>
+        <article class="project"><div class="art art-poster"><span>THE<br>ART OF<br>LESS.</span><small>POSTER DESIGN CONCEPT</small></div><div class="project-meta"><div><h3>Less Is More</h3><p>Plakat · Projekt koncepcyjny</p></div><span class="tag">Poster</span></div></article>
+      </div>
+      <p class="notice">* Powyższe grafiki są przykładowymi koncepcjami przygotowanymi jako układ portfolio. Zastąpimy je Twoimi rzeczywistymi realizacjami.</p>
+    </section>
 
-<section class="section hidden">
-  <h2>⭐ Отзывы</h2>
-  <div id="reviews"></div>
-  <input id="name" placeholder="Имя">
-  <textarea id="text" placeholder="Отзыв"></textarea><br>
-  <button onclick="addReview()">Добавить</button>
-</section>
+    <section class="wrap" id="services">
+      <div class="section-head"><div><div class="kicker">02 / Usługi</div><h2>W czym mogę pomóc?</h2></div><p class="section-note">Projekty dopasowane do potrzeb marki, firmy lub indywidualnego pomysłu.</p></div>
+      <div class="services">
+        <article class="service"><span class="num">01 —</span><h3>Logo i branding</h3><p>Projekty logo, dobór kolorów i spójny styl wizualny marki.</p></article>
+        <article class="service"><span class="num">02 —</span><h3>Materiały reklamowe</h3><p>Ulotki, plakaty, banery, wizytówki i grafiki promocyjne.</p></article>
+        <article class="service"><span class="num">03 —</span><h3>Projekty do druku</h3><p>Przygotowanie plików wektorowych i makiet do dalszej produkcji.</p></article>
+      </div>
+    </section>
 
-<script>
-// ===== Звёзды =====
-const starsContainer=document.getElementById('stars');
-for(let i=0;i<200;i++){
-  let star=document.createElement('div');
-  star.className='star';
-  star.style.top=Math.random()*100+'%';
-  star.style.left=Math.random()*100+'%';
-  let size=Math.random()*2+1;
-  star.style.width=size+'px';
-  star.style.height=size+'px';
-  star.style.animationDuration=2+Math.random()*3+'s';
-  starsContainer.appendChild(star);
-}
+    <section class="wrap" id="about">
+      <div class="about">
+        <div><div class="kicker">03 / O mnie</div><div class="about-mark"><span>T.</span></div></div>
+        <div class="about-copy"><h2>Design zaczyna się od pomysłu.</h2><p>Nazywam się Timur i interesuję się projektowaniem graficznym. Pracuję w CorelDRAW, lubię tworzyć estetyczne kompozycje i dopracowywać szczegóły. Chętnie podejmuję nowe wyzwania i rozwijam swoje umiejętności przy kolejnych projektach.</p><div class="chips"><span>CorelDRAW</span><span>Graphic design</span><span>Vector graphics</span><span>Print design</span></div></div>
+      </div>
+    </section>
 
-// ===== Кометы =====
-for(let i=0;i<10;i++){
-  let comet=document.createElement('div');
-  comet.className='comet';
-  comet.style.top=-100-Math.random()*500+'px';
-  comet.style.left=Math.random()*100+'vw';
-  comet.style.animationDuration=3+Math.random()*5+'s';
-  starsContainer.appendChild(comet);
-}
-
-// ===== Отзывы =====
-let reviews=JSON.parse(localStorage.getItem('reviews'))||[];
-function renderReviews(){
-  const container=document.getElementById('reviews');
-  container.innerHTML='';
-  reviews.forEach(r=>{
-    const div=document.createElement('div');
-    div.className='review';
-    div.innerHTML="<b>"+r.name+"</b><p>"+r.text+"</p>";
-    container.appendChild(div);
-  });
-}
-function addReview(){
-  let name=document.getElementById('name').value;
-  let text=document.getElementById('text').value;
-  if(name&&text){
-    reviews.push({name,text});
-    localStorage.setItem('reviews',JSON.stringify(reviews));
-    renderReviews();
-  }
-}
-renderReviews();
-
-// ===== Тема =====
-function toggleTheme(){ document.body.classList.toggle('light'); }
-
-// ===== Анимации скролла =====
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add('show');
-      let imgs=e.target.querySelectorAll('img');
-      imgs.forEach(img=>img.classList.add('show'));
-    }
-  });
-});
-document.querySelectorAll('.hidden').forEach(el=>observer.observe(el));
-
-// ===== Курсор =====
-const cursor=document.getElementById('cursor');
-document.addEventListener('mousemove',e=>{
-  cursor.style.left=e.clientX+'px';
-  cursor.style.top=e.clientY+'px';
-});
-</script>
+    <section class="wrap" id="contact">
+      <div class="contact"><div><div class="kicker">04 / Kontakt</div><h2>Masz pomysł na projekt?</h2><p>Napisz kilka słów o tym, czego potrzebujesz.</p></div><a class="btn primary" href="mailto:tymur25112011@gmail.com?subject=Zapytanie%20o%20projekt">Napisz wiadomość ↗</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© <span id="year"></span> TIMUR STUDIO</span><span>Graphic design · Made with care</span></div></footer>
+  <script>
+    const menuButton=document.getElementById('menuButton');
+    const navLinks=document.getElementById('navLinks');
+    menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
 </body>
 </html>
