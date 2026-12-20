@@ -43,7 +43,25 @@ body{background-attachment:fixed}
 .reveal-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:760px){.poster{animation:none}.project:hover,.service:hover,.feature:hover,.mock:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal-ready .reveal{opacity:1;transform:none}}
-</style></head><body><nav class="wrap nav"><a class="brand" href="index.html">TIMUR<span>.</span></a><a class="back" href="index.html#portfolio">← Wróć do portfolio</a></nav>
+
+/* TIMUR STUDIO — premium animated identity */
+.brand-premium{display:inline-flex!important;align-items:center;gap:15px!important;letter-spacing:0!important;text-decoration:none;min-width:0}
+.brand-emblem{width:72px;height:72px;flex:none;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:19px;border:1px solid rgba(220,215,255,.52);background:linear-gradient(145deg,#34313f 0%,#17151f 45%,#08080d 100%);box-shadow:inset 0 1px 0 #fff7, inset 0 -12px 24px #0008,0 8px 30px #0009,0 0 26px #a78bfa22}
+.brand-emblem:before{content:"";position:absolute;inset:5px;border:1px solid #d8d1f65c;border-radius:14px}
+.brand-emblem:after{content:"";position:absolute;top:-65%;left:-55%;width:48%;height:230%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,#ffffff38,transparent);animation:tsShine 5s ease-in-out infinite}
+.brand-emblem span{position:relative;z-index:1;font:800 36px/.9 Manrope,sans-serif;letter-spacing:-.16em;padding-right:6px;background:linear-gradient(145deg,#fff 8%,#d9d8e2 42%,#858492 70%,#f8f7ff 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 4px #000b)}
+.brand-wordmark{display:flex;flex-direction:column;gap:0;color:#f8f7fc!important;font:800 clamp(18px,2vw,24px)/1.05 Manrope,sans-serif;letter-spacing:.13em!important;white-space:nowrap}
+.brand-wordmark b{color:#c2afff;font-weight:800}
+.brand-wordmark small{font:600 8px/1.6 'DM Sans',sans-serif;letter-spacing:.32em;color:#9691a6;margin-top:5px}
+.brand-premium:hover{letter-spacing:0!important;transform:translateY(-2px);filter:drop-shadow(0 0 15px #a78bfa55)}
+.brand-premium:hover .brand-emblem{border-color:#d6c6ff;box-shadow:inset 0 1px 0 #fff9,0 8px 32px #0009,0 0 38px #a78bfa55}
+@keyframes tsShine{0%,68%{left:-65%;opacity:0}76%{opacity:1}100%{left:135%;opacity:0}}
+@keyframes tsGlow{0%,100%{filter:drop-shadow(0 0 4px #a78bfa22)}50%{filter:drop-shadow(0 0 12px #a78bfa66)}}
+.brand-emblem{animation:tsGlow 4.5s ease-in-out infinite}
+@media(max-width:760px){.brand-emblem{width:57px;height:57px;border-radius:16px}.brand-emblem:before{border-radius:11px}.brand-emblem span{font-size:30px}.brand-premium{gap:11px!important}.brand-wordmark{font-size:18px}.brand-wordmark small{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.brand-emblem,.brand-emblem:after{animation:none!important}}
+
+</style></head><body><nav class="wrap nav"><a class="brand brand-premium" href="index.html" aria-label="TIMUR STUDIO — strona główna"><span class="brand-emblem" aria-hidden="true"><span>TS</span></span><span class="brand-wordmark">TIMUR <b>STUDIO</b><small>CREATIVE DESIGN</small></span></a><a class="back" href="index.html#portfolio">← Wróć do portfolio</a></nav>
 <main class="wrap"><header class="hero"><div class="eyebrow">01 / Portfolio · Logo design</div><h1>Logotypy</h1><p>Projektowanie znaków i identyfikacji wizualnej — od pierwszej koncepcji po zastosowanie marki na materiałach drukowanych.</p></header>
 <section class="feature"><div class="brandboard"><div class="pdf-viewer" id="logoPdf" aria-label="Oryginalny projekt logo Brew &amp; Braw Cafe"><p class="pdf-loading">Ładowanie oryginalnego projektu…</p></div><a class="pdf-fallback" href="BREW%20%26%20BRAW%20LOGO.pdf" target="_blank" rel="noopener">Otwórz oryginalny plik PDF ↗</a></div><div class="copy"><span class="tag">Projekt koncepcyjny</span><span class="tag">Logo · Cafe</span><h2>Brew &amp; Braw Cafe</h2><p>Ciepła identyfikacja wizualna kawiarni oparta na kremowym tle i odcieniach brązu. Projekt pokazuje, jak znak może funkcjonować w komunikacji marki oraz na materiałach codziennego użytku.</p><span class="tag">CorelDRAW</span><span class="tag">Branding</span><span class="tag">Logo design</span><div class="price">od 99 zł</div><div class="sub">Cena startowa za prosty projekt logo. Ostateczna wycena zależy od zakresu prac.</div><a class="btn" href="mailto:tymur25112011@gmail.com?subject=Zapytanie%20o%20projekt%20logo">Zapytaj o projekt ↗</a></div></section>
 <h2 class="section">Logo w praktyce</h2><div class="grid">
