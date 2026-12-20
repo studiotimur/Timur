@@ -19,7 +19,12 @@
     button,a{-webkit-tap-highlight-color:transparent}
     .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
     .nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-    .brand{font-family:Manrope,sans-serif;font-size:19px;font-weight:800;letter-spacing:.13em}
+    .brand{display:inline-flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-size:17px;font-weight:800;letter-spacing:.13em}
+    .brand-mark{width:43px;height:43px;display:grid;place-items:center;flex:none;border:1px solid #c9c9d455;border-radius:11px;background:linear-gradient(145deg,#292a30,#08090c 68%);box-shadow:inset 0 1px 0 #ffffff35,0 5px 18px #0007;position:relative;overflow:hidden}
+    .brand-mark:before{content:"";position:absolute;inset:5px;border:1px solid #d8d9df55;border-radius:7px}
+    .brand-mark span{position:relative;font:800 21px/.9 Manrope,sans-serif;letter-spacing:-.13em;padding-right:3px;background:linear-gradient(145deg,#fff,#aeb0b9 55%,#666a75);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 8px #ffffff18}
+    .brand-name{color:var(--text);white-space:nowrap}
+    .brand-name span{color:var(--accent)}
     .brand span{color:var(--accent)}
     .navlinks{display:flex;gap:30px;color:#c5c3ce;font-size:13px}
     .navlinks a:hover,.textlink:hover{color:var(--accent)}
@@ -170,7 +175,7 @@ body{background-attachment:fixed}
 </head>
 <body>
   <nav class="wrap nav" aria-label="Główna nawigacja">
-    <a class="brand" href="#home">TIMUR<span>.</span></a>
+    <a class="brand" href="#home" aria-label="TIMUR STUDIO — strona główna"><span class="brand-mark" aria-hidden="true"><span>TS</span></span><span class="brand-name">TIMUR<span>.</span></span></a>
     <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="navlinks" id="navLinks">
       <a href="#portfolio">Portfolio</a><a href="wizytowki.html">Wizytówki</a><a href="#services">Usługi</a><a href="#pakiety">Cennik</a><a href="#faq">FAQ</a><a href="#about">O mnie</a><a href="#contact">Kontakt</a>
