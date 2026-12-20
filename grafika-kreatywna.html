@@ -23,7 +23,37 @@ nav{height:74px;display:flex;align-items:center;justify-content:space-between;bo
 .contact-link b,.contact-link small{display:block;overflow-wrap:anywhere}
 .contact-link b{font-size:12px}.contact-link small{font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
 @media(max-width:850px){.contact-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.contact-panel{padding:20px 15px}.contact-links{grid-template-columns:1fr}.contact-link{padding:11px 12px}}</style></head>
+@media(max-width:480px){.contact-panel{padding:20px 15px}.contact-links{grid-template-columns:1fr}.contact-link{padding:11px 12px}}/* Subtle motion system */
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slowFloat{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:.78}50%{transform:scale(1.07);opacity:.96}}
+@keyframes softGlow{0%,100%{box-shadow:0 0 0 rgba(167,139,250,0)}50%{box-shadow:0 0 32px rgba(167,139,250,.12)}}
+html{scroll-behavior:smooth}
+body{background-attachment:fixed}
+.nav,.brand,.back,.btn,.contact-link,.project,.service,.feature,.mock,.contact-panel{transition:transform .28s ease,border-color .28s ease,background-color .28s ease,box-shadow .28s ease}
+.brand{transition:letter-spacing .25s ease,color .25s ease}
+.brand:hover{letter-spacing:.18em}
+.hero{animation:riseIn .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .eyebrow{animation:riseIn .7s .08s both}
+.hero h1{animation:riseIn .8s .16s both}
+.hero p{animation:riseIn .8s .24s both}
+.hero .actions{animation:riseIn .8s .32s both}
+.visual .orb,.orb{animation:orbPulse 8s ease-in-out infinite}
+.poster{animation:slowFloat 7s ease-in-out infinite;transform-origin:center}
+.project:hover,.service:hover,.feature:hover,.mock:hover{transform:translateY(-5px);border-color:#a78bfa70;box-shadow:0 18px 45px #0005}
+.project .art{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .4s}
+.project:hover .art{filter:saturate(1.15);transform:scale(.985)}
+.btn:hover,.contact-link:hover{box-shadow:0 10px 28px #a78bfa22}
+.contact-panel{position:relative;overflow:hidden}
+.contact-panel:before{content:"";position:absolute;width:260px;height:260px;right:-110px;top:-150px;border-radius:50%;background:#a78bfa12;filter:blur(8px);pointer-events:none}
+.contact-link{position:relative}
+.contact-link:hover .contact-icon{transform:rotate(-7deg) scale(1.08)}
+.contact-icon{transition:transform .25s ease}
+.reveal-ready .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:760px){.poster{animation:none}.project:hover,.service:hover,.feature:hover,.mock:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal-ready .reveal{opacity:1;transform:none}}
+</style></head>
 <body><nav class="wrap"><a class="brand" href="index.html">TIMUR<span>.</span></a><a class="back" href="index.html#portfolio">← Wróć do portfolio</a></nav>
 <main class="wrap">
 <header class="hero"><div class="eyebrow">03 / Portfolio · Creative graphic design</div><h1>Grafika kreatywna</h1><p>Ilustracje, projekty okładek i grafiki tematyczne — różne pomysły, style i kompozycje tworzone z dbałością o detal.</p></header>
@@ -50,4 +80,17 @@ nav{height:74px;display:flex;align-items:center;justify-content:space-between;bo
 <a class="contact-link" href="https://www.instagram.com/timur__studio?dmpr=bmMwN2ljN3Rvb2h0" target="_blank" rel="noopener noreferrer"><span class="contact-icon">◎</span><span><b>Instagram</b><small>@timur__studio</small></span></a>
 <a class="contact-link" href="https://wa.me/48572298464?s=t" target="_blank" rel="noopener noreferrer"><span class="contact-icon">◉</span><span><b>WhatsApp</b><small>Napisz wiadomość</small></span></a>
 <a class="contact-link" href="https://www.facebook.com/share/1HWyTLLM14/" target="_blank" rel="noopener noreferrer"><span class="contact-icon">f</span><span><b>Facebook</b><small>Profil TIMUR STUDIO</small></span></a>
-</div></section></main><footer class="footer"><div class="wrap">© 2026 TIMUR STUDIO · Graphic design</div></footer></body></html>
+</div></section></main><footer class="footer"><div class="wrap">© 2026 TIMUR STUDIO · Graphic design</div></footer><script>
+(function(){
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ const targets=document.querySelectorAll('main section, .project, .service, .feature, .mock, .contact-panel, .about-mark');
+ targets.forEach(el=>el.classList.add('reveal'));
+ document.documentElement.classList.add('reveal-ready');
+ if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('is-visible'));return;}
+ const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});
+ },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ targets.forEach(el=>observer.observe(el));
+})();
+</script></body></html>
