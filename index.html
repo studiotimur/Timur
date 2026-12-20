@@ -45,6 +45,7 @@
     .visual{position:relative;min-height:420px;display:grid;place-items:center}
     .orb{position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c9bafa 0,#8967df 25%,#3b286c 58%,#171221 75%);filter:blur(.2px);opacity:.85;box-shadow:0 0 100px rgba(124,92,231,.22)}
     .poster{position:relative;width:min(330px,90%);aspect-ratio:4/5;border:1px solid rgba(255,255,255,.2);border-radius:18px;background:linear-gradient(145deg,#27213b,#111117 60%);padding:26px;box-shadow:0 35px 90px #0009;transform:rotate(5deg);overflow:hidden}
+    .hero-video{position:relative;z-index:1;display:block;width:min(330px,90%);aspect-ratio:9/16;object-fit:cover;border:1px solid rgba(220,205,255,.3);border-radius:20px;box-shadow:0 35px 90px #0009,0 0 42px rgba(167,139,250,.2);transform:rotate(2deg);background:#111117}
     .poster:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #bca9ff55;border-radius:50%;right:-65px;bottom:-50px;box-shadow:0 0 0 25px #bca9ff0a,0 0 0 50px #bca9ff08}
     .poster small{font-size:9px;letter-spacing:.22em;color:#c4b5fd}
     .poster strong{display:block;font:800 clamp(43px,6vw,65px)/.95 Manrope,sans-serif;letter-spacing:-.08em;margin-top:95px}
@@ -213,7 +214,7 @@ body{background-attachment:fixed}
       </div>
       <div class="visual" aria-label="Autorska grafika TIMUR STUDIO">
         <div class="orb"></div>
-        <div class="poster"><small>TIMUR STUDIO / VISUAL DESIGN</small><strong>MAKE<br>IT <span>MATTER.</span></strong><p>IDEA · DESIGN · DETAIL</p></div>
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="Film promocyjny TIMUR STUDIO"><source src="VID_20261220_223342_314.mp4" type="video/mp4">Twoja przeglądarka nie obsługuje odtwarzania wideo.</video>
       </div>
     </header>
 
