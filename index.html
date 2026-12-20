@@ -127,14 +127,45 @@ body{background-attachment:fixed}
 .reveal-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:760px){.poster{animation:none}.project:hover,.service:hover,.feature:hover,.mock:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal-ready .reveal{opacity:1;transform:none}}
-</style>
+
+    .pricing-section{padding-top:35px}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+    .price-card{position:relative;padding:26px;background:linear-gradient(155deg,#171520,#111117);border:1px solid var(--line);border-radius:16px;transition:.28s}
+    .price-card:hover{transform:translateY(-5px);border-color:#a78bfa88;box-shadow:0 18px 45px #0005}
+    .price-card.featured{border-color:#a78bfa88;background:linear-gradient(155deg,#211a35,#111117)}
+    .price-card .plan{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c9bafa;font-weight:700}
+    .price-card h3{font:700 22px Manrope,sans-serif;margin:12px 0 7px}
+    .price-card .plan-desc{color:var(--muted);font-size:12px;min-height:40px}
+    .plan-price{font:800 35px Manrope,sans-serif;letter-spacing:-.05em;margin:19px 0 4px}
+    .plan-price small{font:500 11px 'DM Sans',sans-serif;color:var(--muted);letter-spacing:0}
+    .price-card ul{padding:0;margin:18px 0 22px;list-style:none}
+    .price-card li{font-size:12px;color:#d4d1dc;padding:8px 0;border-bottom:1px solid var(--line)}
+    .price-card li:before{content:'✓';color:var(--accent);margin-right:9px}
+    .price-card .btn{width:100%}
+    .individual-prices{margin-top:22px;padding:22px;background:#ffffff05;border:1px solid var(--line);border-radius:14px}
+    .individual-prices h3{font:700 17px Manrope,sans-serif;margin-bottom:14px}
+    .price-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 25px}
+    .price-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .price-row span:last-child{color:#d7caff;font-weight:700;white-space:nowrap}
+    .price-note{font-size:11px;color:var(--muted);margin:15px 0 0}
+    .faq-list{display:grid;gap:10px;max-width:900px}
+    .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 18px;transition:border-color .2s}
+    .faq-item[open]{border-color:#a78bfa66}
+    .faq-item summary{cursor:pointer;list-style:none;padding:17px 28px 17px 0;font-weight:700;font-size:13px;position:relative}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary:after{content:'+';position:absolute;right:0;top:12px;color:var(--accent);font-size:22px;font-weight:400}
+    .faq-item[open] summary:after{content:'−'}
+    .faq-item p{color:var(--muted);font-size:12px;margin:0;padding:0 0 17px;max-width:760px}
+    @media(max-width:760px){.pricing-grid{grid-template-columns:1fr}.price-list{grid-template-columns:1fr}.price-card .plan-desc{min-height:0}}
+
+  </style>
 </head>
 <body>
   <nav class="wrap nav" aria-label="Główna nawigacja">
     <a class="brand" href="#home">TIMUR<span>.</span></a>
     <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="navlinks" id="navLinks">
-      <a href="#portfolio">Portfolio</a><a href="wizytowki.html">Wizytówki</a><a href="#services">Usługi</a><a href="#about">O mnie</a><a href="#contact">Kontakt</a>
+      <a href="#portfolio">Portfolio</a><a href="wizytowki.html">Wizytówki</a><a href="#services">Usługi</a><a href="#pakiety">Cennik</a><a href="#faq">FAQ</a><a href="#about">O mnie</a><a href="#contact">Kontakt</a>
     </div>
   </nav>
 
@@ -175,9 +206,38 @@ body{background-attachment:fixed}
       </div>
     </section>
 
+
+    <section class="wrap pricing-section" id="pakiety">
+      <div class="section-head"><div><div class="kicker">03 / Pakiety usług</div><h2>Przejrzysty cennik</h2></div><p class="section-note">Ceny dopasowane do prostych i średnio rozbudowanych projektów. Każde zlecenie wyceniam przed rozpoczęciem pracy.</p></div>
+      <div class="pricing-grid">
+        <article class="price-card"><span class="plan">Na początek</span><h3>START</h3><p class="plan-desc">Jeden prosty projekt graficzny dla Twojej marki.</p><div class="plan-price">99 zł <small>/ od</small></div><ul><li>Wizytówka dwustronna lub prosta grafika</li><li>1 propozycja projektu</li><li>1 runda drobnych poprawek</li><li>Pliki JPG / PNG / PDF</li></ul><a class="btn secondary" href="mailto:tymur25112011@gmail.com?subject=Pakiet%20START">Wybieram START ↗</a></article>
+        <article class="price-card featured"><span class="plan">Dla małej marki</span><h3>BUSINESS</h3><p class="plan-desc">Podstawowy zestaw materiałów budujących rozpoznawalność.</p><div class="plan-price">199 zł <small>/ od</small></div><ul><li>Proste logo + dobór kolorów</li><li>Wizytówka dwustronna</li><li>2 rundy poprawek</li><li>Pliki do internetu i PDF do druku</li></ul><a class="btn primary" href="mailto:tymur25112011@gmail.com?subject=Pakiet%20BUSINESS">Wybieram BUSINESS ↗</a></article>
+        <article class="price-card"><span class="plan">Promocja</span><h3>PROMO</h3><p class="plan-desc">Materiały, które pomogą zaprezentować ofertę.</p><div class="plan-price">249 zł <small>/ od</small></div><ul><li>Plakat lub ulotka</li><li>Dopasowana grafika do social mediów</li><li>2 rundy poprawek</li><li>Plik PDF przygotowany do druku</li></ul><a class="btn secondary" href="mailto:tymur25112011@gmail.com?subject=Pakiet%20PROMO">Wybieram PROMO ↗</a></article>
+      </div>
+      <div class="individual-prices"><h3>Pojedyncze projekty</h3><div class="price-list">
+        <div class="price-row"><span>Proste logo</span><span>od 99 zł</span></div>
+        <div class="price-row"><span>Wizytówka dwustronna</span><span>od 59 zł</span></div>
+        <div class="price-row"><span>Ulotka</span><span>od 89 zł</span></div>
+        <div class="price-row"><span>Plakat</span><span>od 99 zł</span></div>
+        <div class="price-row"><span>Baner reklamowy</span><span>od 89 zł</span></div>
+        <div class="price-row"><span>Grafika kreatywna</span><span>od 69 zł</span></div>
+      </div><p class="price-note">Podane kwoty dotyczą projektu graficznego, nie obejmują kosztu druku. Cena końcowa zależy m.in. od liczby wersji, ilości treści i stopnia skomplikowania. Przed rozpoczęciem ustalam zakres, termin i cenę.</p></div>
+    </section>
+    <section class="wrap" id="faq">
+      <div class="section-head"><div><div class="kicker">04 / FAQ</div><h2>Najczęstsze pytania</h2></div><p class="section-note">Kilka informacji, które ułatwią rozpoczęcie współpracy.</p></div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Jak wygląda zamówienie projektu?</summary><p>Napisz do mnie przez wybrany kanał kontaktu i opisz, czego potrzebujesz. Ustalimy zakres, styl, termin oraz cenę. Pracę rozpoczynam po zaakceptowaniu ustaleń.</p></details>
+        <details class="faq-item"><summary>Ile trwa wykonanie projektu?</summary><p>Proste projekty zwykle zajmują około 2–4 dni roboczych. Bardziej rozbudowane realizacje mogą wymagać więcej czasu — dokładny termin potwierdzę przed rozpoczęciem.</p></details>
+        <details class="faq-item"><summary>Czy mogę poprosić o poprawki?</summary><p>Tak. Liczba rund poprawek zależy od wybranego pakietu. Dodatkowe zmiany lub duża zmiana wcześniej zaakceptowanej koncepcji mogą wymagać osobnej wyceny.</p></details>
+        <details class="faq-item"><summary>W jakich formatach otrzymam gotowy projekt?</summary><p>W zależności od projektu mogę przekazać pliki JPG, PNG oraz PDF. Pliki do druku przygotowuję z odpowiednim formatem i ustawieniami po ustaleniu wymagań drukarni.</p></details>
+        <details class="faq-item"><summary>Czy cena obejmuje druk?</summary><p>Nie. Cennik obejmuje wykonanie projektu graficznego. Druk i dostawa są wyceniane osobno przez drukarnię.</p></details>
+        <details class="faq-item"><summary>Czy mogę zamówić projekt spoza cennika?</summary><p>Oczywiście. Jeśli potrzebujesz innego materiału, opisz pomysł — przygotuję indywidualną wycenę przed rozpoczęciem pracy.</p></details>
+      </div>
+    </section>
+
     <section class="wrap" id="about">
       <div class="about">
-        <div><div class="kicker">03 / O mnie</div><div class="about-mark"><span>T.</span></div></div>
+        <div><div class="kicker">05 / O mnie</div><div class="about-mark"><span>T.</span></div></div>
         <div class="about-copy"><h2>Design zaczyna się od pomysłu.</h2><p>Nazywam się Timur i rozwijam się w projektowaniu graficznym. Pracuję w CorelDRAW, tworzę własne koncepcje i dbam o to, żeby każdy projekt był estetyczny, czytelny i dopasowany do jego przeznaczenia.</p><div class="chips"><span>CorelDRAW</span><span>Graphic design</span><span>Vector graphics</span><span>Print design</span></div></div>
       </div>
     </section>
