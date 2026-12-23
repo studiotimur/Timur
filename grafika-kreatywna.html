@@ -71,10 +71,19 @@ body{background-attachment:fixed}
 @media(max-width:760px){.brand-emblem{width:57px;height:57px;border-radius:16px}.brand-emblem:before{border-radius:11px}.brand-emblem span{font-size:30px}.brand-premium{gap:11px!important}.brand-wordmark{font-size:18px}.brand-wordmark small{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.brand-emblem,.brand-emblem:after{animation:none!important}}
 
+
+/* Portfolio project guide */
+.project-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 34px}
+.project-guide>div{padding:18px 17px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#191722,#111117)}
+.project-guide span{font-size:10px;letter-spacing:.15em;font-weight:800;color:var(--accent)}
+.project-guide h2{font:800 17px/1.25 Manrope,sans-serif;margin:9px 0 6px}
+.project-guide p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+@media(max-width:720px){.project-guide{grid-template-columns:1fr;gap:9px}.project-guide>div{padding:15px}}
 </style><style>.holiday-sale{display:inline-block;margin:7px 0 0;padding:5px 9px;border:1px solid rgba(208,181,255,.42);border-radius:999px;background:linear-gradient(110deg,rgba(139,92,246,.2),rgba(255,255,255,.06));color:#e2d5ff;font:700 9px/1.35 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}.plan-price del,.price del,.pricebox del{display:inline-block;margin-right:7px;color:#8f899d;font-size:.62em;font-weight:500;text-decoration:line-through}.plan-price strong,.price strong,.pricebox strong{color:inherit;font:inherit}.plan-price .holiday-sale,.price .holiday-sale,.pricebox .holiday-sale{display:block;width:max-content;max-width:100%}.pricebox .holiday-sale{font-size:9px}</style></head>
 <body><nav class="wrap"><a class="brand brand-premium" href="index.html" aria-label="TIMUR STUDIO — strona główna"><span class="brand-emblem" aria-hidden="true"><span>TS</span></span><span class="brand-wordmark">TIMUR <b>STUDIO</b><small>CREATIVE DESIGN</small></span></a><a class="back" href="index.html#portfolio">← Wróć do portfolio</a></nav>
 <main class="wrap">
 <header class="hero"><div class="eyebrow">03 / Portfolio · Creative graphic design</div><h1>Grafika kreatywna</h1><p>Ilustracje, projekty okładek i grafiki tematyczne — różne pomysły, style i kompozycje tworzone z dbałością o detal.</p></header>
+<section class="project-guide" aria-label="Informacje o grafice kreatywnej"><div><span>01 / POMYSŁ</span><h2>Oryginalna koncepcja</h2><p>Punktem wyjścia jest temat, przekaz i odbiorca, do którego ma trafić grafika.</p></div><div><span>02 / KOMPOZYCJA</span><h2>Kolor i typografia</h2><p>Dobieram elementy wizualne tak, aby całość była estetyczna i czytelna.</p></div><div><span>03 / ZASTOSOWANIE</span><h2>Format projektu</h2><p>Wersję końcową i format pliku dopasowujemy do miejsca publikacji lub planowanego druku.</p></div></section>
 
 <section class="feature">
 <div class="artwork"><img src="IMG_20261220_180048_277.jpg" alt="Świąteczny projekt graficzny okładki płyty winylowej"></div>
