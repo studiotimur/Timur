@@ -80,12 +80,21 @@ body{background-attachment:fixed}
 @media(max-width:760px){.brand-emblem{width:57px;height:57px;border-radius:16px}.brand-emblem:before{border-radius:11px}.brand-emblem span{font-size:30px}.brand-premium{gap:11px!important}.brand-wordmark{font-size:18px}.brand-wordmark small{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.brand-emblem,.brand-emblem:after{animation:none!important}}
 
+
+/* Portfolio project guide */
+.project-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 34px}
+.project-guide>div{padding:18px 17px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#191722,#111117)}
+.project-guide span{font-size:10px;letter-spacing:.15em;font-weight:800;color:var(--accent)}
+.project-guide h2{font:800 17px/1.25 Manrope,sans-serif;margin:9px 0 6px}
+.project-guide p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+@media(max-width:720px){.project-guide{grid-template-columns:1fr;gap:9px}.project-guide>div{padding:15px}}
 </style>
 <style>.holiday-sale{display:inline-block;margin:7px 0 0;padding:5px 9px;border:1px solid rgba(208,181,255,.42);border-radius:999px;background:linear-gradient(110deg,rgba(139,92,246,.2),rgba(255,255,255,.06));color:#e2d5ff;font:700 9px/1.35 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}.plan-price del,.price del,.pricebox del{display:inline-block;margin-right:7px;color:#8f899d;font-size:.62em;font-weight:500;text-decoration:line-through}.plan-price strong,.price strong,.pricebox strong{color:inherit;font:inherit}.plan-price .holiday-sale,.price .holiday-sale,.pricebox .holiday-sale{display:block;width:max-content;max-width:100%}.pricebox .holiday-sale{font-size:9px}</style></head>
 <body>
 <nav class="wrap"><a class="brand brand-premium" href="index.html" aria-label="TIMUR STUDIO — strona główna"><span class="brand-emblem" aria-hidden="true"><span>TS</span></span><span class="brand-wordmark">TIMUR <b>STUDIO</b><small>CREATIVE DESIGN</small></span></a><a class="back" href="index.html">← Wróć do strony głównej</a></nav>
 <main class="wrap">
 <header class="hero"><div class="kicker">Portfolio / 01 — materiały firmowe</div><h1>Wizytówki<span style="color:var(--accent)">.</span></h1><p>Projekty dwustronnych wizytówek przygotowane z myślą o czytelnej prezentacji marki. Każda realizacja ma własny charakter — od eleganckiego złota po delikatny, pastelowy styl.</p></header>
+<section class="project-guide" aria-label="Informacje o projektowaniu wizytówek"><div><span>01 / CZYTELNOŚĆ</span><h2>Najważniejsze dane</h2><p>Układ porządkuje nazwę marki, dane kontaktowe i pozostałe istotne informacje.</p></div><div><span>02 / STYL</span><h2>Wygląd dopasowany do marki</h2><p>Kolorystyka, typografia i detale budują spójny charakter wizytówki.</p></div><div><span>03 / PRZYGOTOWANIE</span><h2>Projekt do druku</h2><p>Wymiary, spady i format eksportu ustalamy zgodnie z wymaganiami wybranej drukarni.</p></div></section>
 
 <article class="project">
 <div class="project-head"><div><h2>01. Anna Nowak — Hails &amp; Beauty</h2><div class="subtitle">Elegancka identyfikacja · ciemna zieleń i złoto</div></div><span class="price"><del>59 zł</del> <strong>Projekt od 41 zł</strong> <span class="holiday-sale">ŚWIĄTECZNA PROMOCJA · −30%</span></span></div>
